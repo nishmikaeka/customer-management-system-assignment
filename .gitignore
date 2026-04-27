@@ -1,0 +1,26 @@
+# IDEs & Editors
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+.DS_Store
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/coverage/
+
+# Backend
+backend/target/
+backend/*.log
+backend/logs/
+
+# Database artifacts
+*.sqlite
+*.db
+seen_jobs.db
+
+# OS files
+Thumbs.db
