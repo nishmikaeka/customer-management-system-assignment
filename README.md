@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧑‍💼 Customer Management System
+# Customer Management System
 
 _A full-stack customer lifecycle management application built with Spring Boot, React, and MariaDB — designed for high-volume data handling and production-grade reliability._
 
@@ -24,7 +24,7 @@ _Personal project · For educational & demonstration purposes_
 <table>
 <tr>
 <td align="center"><img src="frontend/public/1.png" alt="Customer List" width="180"/><br/><sub><b>1 · Customer List</b></sub></td>
-<td align="center"><img src="frontend/public/2.png" alt="Customer Detail" width="180"/><br/><sub><b>2 · Customer Detail</b></sub></td>
+<td align="center"><img src="frontend/public/2.png" alt="Customer Detail" width="180"/><br/><sub><b>2 · Add New Customer</b></sub></td>
 <td align="center"><img src="frontend/public/3.png" alt="Bulk Import" width="180"/><br/><sub><b>3 · Bulk Import</b></sub></td>
 </tr>
 </table>
@@ -59,49 +59,51 @@ Managing customers in a business context involves complex relationships — mult
 
 ## What It Does
 
-| Feature | Detail |
-|---|---|
+| Feature             | Detail                                                                        |
+| ------------------- | ----------------------------------------------------------------------------- |
 | **Create Customer** | Full form with validation — name, DOB, NIC, phones, addresses, family members |
-| **Update Customer** | Edit any field; NIC uniqueness enforced on update |
-| **View Customer** | Detailed modal with addresses, phones, and linked family members |
-| **Table View** | Paginated list with search, 10 records/page, lazy-loaded |
-| **Bulk Import** | Upload Excel (.xlsx) with up to 1,000,000 records via streaming |
-| **Master Data** | Countries and cities pre-seeded; served via a single cached API call |
-| **Delete Customer** | Soft-confirmed deletion with cascade on all related records |
+| **Update Customer** | Edit any field; NIC uniqueness enforced on update                             |
+| **View Customer**   | Detailed modal with addresses, phones, and linked family members              |
+| **Table View**      | Paginated list with search, 10 records/page, lazy-loaded                      |
+| **Bulk Import**     | Upload Excel (.xlsx) with up to 1,000,000 records via streaming               |
+| **Master Data**     | Countries and cities pre-seeded; served via a single cached API call          |
+| **Delete Customer** | Soft-confirmed deletion with cascade on all related records                   |
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology | Version |
-|---|---|---|
-| **Language** | Java | 8 |
-| **Framework** | Spring Boot | 2.7.x |
-| **ORM** | Spring Data JPA / Hibernate | — |
-| **Database** | MariaDB | 10.x |
-| **Validation** | javax.validation (Hibernate Validator) | — |
-| **Excel Parsing** | Apache POI (SXSSF Streaming) | 5.2.5 |
-| **Build** | Maven | 3.x |
-| **Unit Tests** | JUnit 5 + Mockito | — |
-| **Frontend** | React 18 + TypeScript | — |
-| **HTTP Client** | Axios | 1.x |
-| **Styling** | Tailwind CSS v4 | — |
-| **Routing** | React Router v6 | — |
-| **Icons & UI** | lucide-react | — |
+| Layer             | Technology                             | Version |
+| ----------------- | -------------------------------------- | ------- |
+| **Language**      | Java                                   | 8       |
+| **Framework**     | Spring Boot                            | 2.7.x   |
+| **ORM**           | Spring Data JPA / Hibernate            | —       |
+| **Database**      | MariaDB                                | 10.x    |
+| **Validation**    | javax.validation (Hibernate Validator) | —       |
+| **Excel Parsing** | Apache POI (SXSSF Streaming)           | 5.2.5   |
+| **Build**         | Maven                                  | 3.x     |
+| **Unit Tests**    | JUnit 5 + Mockito                      | —       |
+| **Frontend**      | React 18 + TypeScript                  | —       |
+| **HTTP Client**   | Axios                                  | 1.x     |
+| **Styling**       | Tailwind CSS v4                        | —       |
+| **Routing**       | React Router v6                        | —       |
+| **Icons & UI**    | lucide-react                           | —       |
 
 ### Specific Libraries & Dependencies Used
 
 **Frontend Dependencies**
-* `react-datepicker`: For the advanced Date of Birth calendar selection.
-* `react-hot-toast`: For elegant, non-blocking notification alerts (success/error popups).
-* `lucide-react`: For lightweight, consistent SVG icons.
-* `axios`: For configuring API calls with timeouts and generic application interceptors.
+
+- `react-datepicker`: For the advanced Date of Birth calendar selection.
+- `react-hot-toast`: For elegant, non-blocking notification alerts (success/error popups).
+- `lucide-react`: For lightweight, consistent SVG icons.
+- `axios`: For configuring API calls with timeouts and generic application interceptors.
 
 **Backend Dependencies**
-* `Apache POI (SXSSF)`: Specifically for streaming massive Excel files without triggering OutOfMemory errors.
-* `Hibernate Validator`: For enforcing `@NotNull` and `@NotBlank` checks in our DTO layers.
-* `Lombok`: To drastically reduce Java boilerplate code (Getters, Setters, Constructors).
-* `Spring Boot Starter Web & JPA`: Core dependencies for the REST architecture and Database mapping.
+
+- `Apache POI (SXSSF)`: Specifically for streaming massive Excel files without triggering OutOfMemory errors.
+- `Hibernate Validator`: For enforcing `@NotNull` and `@NotBlank` checks in our DTO layers.
+- `Lombok`: To drastically reduce Java boilerplate code (Getters, Setters, Constructors).
+- `Spring Boot Starter Web & JPA`: Core dependencies for the REST architecture and Database mapping.
 
 > All third-party libraries used are free, open-source, and actively maintained.
 
@@ -143,7 +145,7 @@ customer-system/
 ├── database/
 │   ├── ddl.sql          # Complete table structure definitions
 │   ├── dml.sql          # Seed data (Countries and Cities)
-│   ├── setup.sql        # Combined DDL + DML script 
+│   ├── setup.sql        # Combined DDL + DML script
 │   └── customers_20k.excel # Sample test data for bulk import
 ├── frontend/
 │   ├── public/
@@ -251,58 +253,58 @@ Country ──< City
 
 ### CustomerController — `/api/customers`
 
-| Method | Endpoint | Description | DB Calls |
-|---|---|---|---|
-| `GET` | `/api/customers?page=0&size=10` | Paginated list (summary projection) | **1** — `SELECT` with `LIMIT/OFFSET` |
-| `GET` | `/api/customers?search=<q>` | Search by name or NIC | **1** — `LIKE` on indexed columns |
-| `GET` | `/api/customers/{id}` | Full detail with relations | **1** — Custom JPQL with `JOIN FETCH` |
-| `POST` | `/api/customers` | Create customer + relations | **2–4** — NIC check → INSERT customer → INSERT phones/addresses |
-| `PUT` | `/api/customers/{id}` | Update customer + relations | **3–5** — Find → DELETE old relations → INSERT new ones |
-| `DELETE` | `/api/customers/{id}` | Delete customer (cascade) | **1** — DELETE (cascades in DB) |
-| `POST` | `/api/customers/bulk-import` | Stream Excel → insert in batches | **N/1000** — 1 batch INSERT per 1000 rows |
-| `GET` | `/api/customers/bulk-template` | Download Excel template | **0** — in-memory generation |
+| Method   | Endpoint                        | Description                         | DB Calls                                                        |
+| -------- | ------------------------------- | ----------------------------------- | --------------------------------------------------------------- |
+| `GET`    | `/api/customers?page=0&size=10` | Paginated list (summary projection) | **1** — `SELECT` with `LIMIT/OFFSET`                            |
+| `GET`    | `/api/customers?search=<q>`     | Search by name or NIC               | **1** — `LIKE` on indexed columns                               |
+| `GET`    | `/api/customers/{id}`           | Full detail with relations          | **1** — Custom JPQL with `JOIN FETCH`                           |
+| `POST`   | `/api/customers`                | Create customer + relations         | **2–4** — NIC check → INSERT customer → INSERT phones/addresses |
+| `PUT`    | `/api/customers/{id}`           | Update customer + relations         | **3–5** — Find → DELETE old relations → INSERT new ones         |
+| `DELETE` | `/api/customers/{id}`           | Delete customer (cascade)           | **1** — DELETE (cascades in DB)                                 |
+| `POST`   | `/api/customers/bulk-import`    | Stream Excel → insert in batches    | **N/1000** — 1 batch INSERT per 1000 rows                       |
+| `GET`    | `/api/customers/bulk-template`  | Download Excel template             | **0** — in-memory generation                                    |
 
 ### MasterDataController — `/api/master`
 
-| Method | Endpoint | Description | DB Calls |
-|---|---|---|---|
-| `GET` | `/api/master/all` | All countries + all cities | **1** — single JOIN query |
-| `GET` | `/api/master/countries` | Country list only | **1** |
-| `GET` | `/api/master/cities/{countryId}` | Cities filtered by country | **1** |
+| Method | Endpoint                         | Description                | DB Calls                  |
+| ------ | -------------------------------- | -------------------------- | ------------------------- |
+| `GET`  | `/api/master/all`                | All countries + all cities | **1** — single JOIN query |
+| `GET`  | `/api/master/countries`          | Country list only          | **1**                     |
+| `GET`  | `/api/master/cities/{countryId}` | Cities filtered by country | **1**                     |
 
 **Total API calls per page:**
 
-| Page | User Action | API Calls |
-|---|---|---|
-| **Customer List** load | Initial render | 1 (`GET /customers`) |
-| **Customer List** search | Each debounced keystroke (500ms) | 1 (`GET /customers?search=`) |
-| **Customer List** paginate | Each page change | 1 (`GET /customers?page=N`) |
-| **Open Detail modal** | Click eye icon | 1 (`GET /customers/{id}`) |
-| **Open Edit modal** | Click pencil icon | 1 (`GET /customers/{id}`) + 1 (`GET /master/all`) |
-| **Create Customer** | Submit form | 1 (`POST /customers`) |
-| **Update Customer** | Submit form | 1 (`PUT /customers/{id}`) |
-| **Delete Customer** | Confirm delete | 1 (`DELETE /customers/{id}`) |
-| **Bulk Import page** load | None |  0 (static page) |
-| **Bulk Import** upload | Click import | 1 (`POST /bulk-import`) |
+| Page                       | User Action                      | API Calls                                         |
+| -------------------------- | -------------------------------- | ------------------------------------------------- |
+| **Customer List** load     | Initial render                   | 1 (`GET /customers`)                              |
+| **Customer List** search   | Each debounced keystroke (500ms) | 1 (`GET /customers?search=`)                      |
+| **Customer List** paginate | Each page change                 | 1 (`GET /customers?page=N`)                       |
+| **Open Detail modal**      | Click eye icon                   | 1 (`GET /customers/{id}`)                         |
+| **Open Edit modal**        | Click pencil icon                | 1 (`GET /customers/{id}`) + 1 (`GET /master/all`) |
+| **Create Customer**        | Submit form                      | 1 (`POST /customers`)                             |
+| **Update Customer**        | Submit form                      | 1 (`PUT /customers/{id}`)                         |
+| **Delete Customer**        | Confirm delete                   | 1 (`DELETE /customers/{id}`)                      |
+| **Bulk Import page** load  | None                             | 0 (static page)                                   |
+| **Bulk Import** upload     | Click import                     | 1 (`POST /bulk-import`)                           |
 
 ---
 
 ## Engineering Decisions
 
-| Decision | Rationale |
-|---|---|
-| **DTO projection for list view** | `CustomerDTO.Summary` omits addresses, family members, and phones which are not needed in the table — avoids fetching and serializing large graph for every row |
-| **`JOIN FETCH` for detail view** | `findByIdWithAllDetails` uses a single custom JPQL query to eagerly load all associations in one DB round-trip instead of N+1 lazy loads |
-| **`Set` not `List` for collections** | Using `Set<MobileNumber>` and `Set<Address>` avoids Hibernate's `MultipleBagFetchException` when joining multiple collections simultaneously |
-| **Self-referential `@ManyToMany`** | `customer_family` junction table with composite PK; relationship is bidirectional and managed carefully to avoid infinite recursion in JSON serialization |
-| **Streaming Excel (SXSSF)** | Apache POI's `SXSSFWorkbook` reads the Excel file row-by-row using SAX, keeping memory usage constant at ~10MB regardless of file size (critical for 1M-row files) |
-| **Batch inserts of 1000 rows** | Entity Manager `flush()` + `clear()` every 1000 rows avoids first-level cache overflow and keeps JDBC batch insert highly performant |
-| **`ON DUPLICATE KEY UPDATE` for NIC** | On bulk import, if a NIC already exists the row is updated rather than rejected — this supports re-uploads of amended data |
-| **MariaDB over MySQL** | Feature-compatible but with better performance characteristics for `REPLACE INTO` and JSON columns in future |
-| **`python-dotenv` pattern → `application.properties`** | Secrets (`DB_PASSWORD`, etc.) stay out of source control via environment variables injected at runtime |
-| **React Server-side pagination** | The frontend never loads all records — `page` and `size` params are always sent to the backend, enabling the system to handle millions of records without frontend memory issues |
-| **Single master data fetch** | Countries + cities are fetched once when a form opens (`/master/all`) and stored in component state; no repeat calls during the same session |
-| **Debounced search** | 500ms debounce on the search input prevents one API call per keystroke; only fires after the user pauses typing |
+| Decision                                               | Rationale                                                                                                                                                                        |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **DTO projection for list view**                       | `CustomerDTO.Summary` omits addresses, family members, and phones which are not needed in the table — avoids fetching and serializing large graph for every row                  |
+| **`JOIN FETCH` for detail view**                       | `findByIdWithAllDetails` uses a single custom JPQL query to eagerly load all associations in one DB round-trip instead of N+1 lazy loads                                         |
+| **`Set` not `List` for collections**                   | Using `Set<MobileNumber>` and `Set<Address>` avoids Hibernate's `MultipleBagFetchException` when joining multiple collections simultaneously                                     |
+| **Self-referential `@ManyToMany`**                     | `customer_family` junction table with composite PK; relationship is bidirectional and managed carefully to avoid infinite recursion in JSON serialization                        |
+| **Streaming Excel (SXSSF)**                            | Apache POI's `SXSSFWorkbook` reads the Excel file row-by-row using SAX, keeping memory usage constant at ~10MB regardless of file size (critical for 1M-row files)               |
+| **Batch inserts of 1000 rows**                         | Entity Manager `flush()` + `clear()` every 1000 rows avoids first-level cache overflow and keeps JDBC batch insert highly performant                                             |
+| **`ON DUPLICATE KEY UPDATE` for NIC**                  | On bulk import, if a NIC already exists the row is updated rather than rejected — this supports re-uploads of amended data                                                       |
+| **MariaDB over MySQL**                                 | Feature-compatible but with better performance characteristics for `REPLACE INTO` and JSON columns in future                                                                     |
+| **`python-dotenv` pattern → `application.properties`** | Secrets (`DB_PASSWORD`, etc.) stay out of source control via environment variables injected at runtime                                                                           |
+| **React Server-side pagination**                       | The frontend never loads all records — `page` and `size` params are always sent to the backend, enabling the system to handle millions of records without frontend memory issues |
+| **Single master data fetch**                           | Countries + cities are fetched once when a form opens (`/master/all`) and stored in component state; no repeat calls during the same session                                     |
+| **Debounced search**                                   | 500ms debounce on the search input prevents one API call per keystroke; only fires after the user pauses typing                                                                  |
 
 ---
 
@@ -331,14 +333,14 @@ User types "John"
 
 ## DB Indexing Strategy
 
-| Index | Column | Table | Purpose |
-|---|---|---|---|
-| `PRIMARY KEY` | `id` | all tables | Clustered index for PK lookups |
-| `UNIQUE` | `nic_number` | `customer` | Enforces NIC uniqueness; also used for existence checks before insert |
-| `idx_customer_name` | `name` | `customer` | Speeds up `LIKE 'search%'` queries for name search |
-| `FOREIGN KEY` idx (auto) | `customer_id` | `mobile_number`, `address` | MariaDB auto-creates index on FK columns for JOIN performance |
-| `FOREIGN KEY` idx (auto) | `country_id`, `city_id` | `address`, `city` | Same |
-| `PRIMARY KEY (composite)` | `(customer_id, family_member_id)` | `customer_family` | Prevents duplicate family relationships; used as join index |
+| Index                     | Column                            | Table                      | Purpose                                                               |
+| ------------------------- | --------------------------------- | -------------------------- | --------------------------------------------------------------------- |
+| `PRIMARY KEY`             | `id`                              | all tables                 | Clustered index for PK lookups                                        |
+| `UNIQUE`                  | `nic_number`                      | `customer`                 | Enforces NIC uniqueness; also used for existence checks before insert |
+| `idx_customer_name`       | `name`                            | `customer`                 | Speeds up `LIKE 'search%'` queries for name search                    |
+| `FOREIGN KEY` idx (auto)  | `customer_id`                     | `mobile_number`, `address` | MariaDB auto-creates index on FK columns for JOIN performance         |
+| `FOREIGN KEY` idx (auto)  | `country_id`, `city_id`           | `address`, `city`          | Same                                                                  |
+| `PRIMARY KEY (composite)` | `(customer_id, family_member_id)` | `customer_family`          | Prevents duplicate family relationships; used as join index           |
 
 **Why these indexes?**
 
@@ -352,13 +354,13 @@ User types "John"
 
 ### Prerequisites
 
-| Tool | Version | Notes |
-|---|---|---|
-| Java | 8+ | `java -version` to verify |
-| Maven | 3.6+ | `mvn -v` to verify |
-| MariaDB | 10.x | Running on port **3308** (see `application.properties`) |
-| Node.js | 18+ | `node -v` to verify |
-| npm | 9+ | `npm -v` to verify |
+| Tool    | Version | Notes                                                   |
+| ------- | ------- | ------------------------------------------------------- |
+| Java    | 8+      | `java -version` to verify                               |
+| Maven   | 3.6+    | `mvn -v` to verify                                      |
+| MariaDB | 10.x    | Running on port **3308** (see `application.properties`) |
+| Node.js | 18+     | `node -v` to verify                                     |
+| npm     | 9+      | `npm -v` to verify                                      |
 
 ### 1. Clone the Repository
 
@@ -378,6 +380,7 @@ mysql -u root -p -P 3308 < database/dml.sql
 ```
 
 Or physically open them in your database client and run them sequentially. This will:
+
 - Create the `customer_db` database (via `ddl.sql`)
 - Create all core mapping tables, columns, indexes, and constraints without needing the application to be running first (via `ddl.sql`)
 - Insert all test geographical master data required (via `dml.sql`)
@@ -401,12 +404,14 @@ mvn spring-boot:run
 The backend starts on **http://localhost:8080**.
 
 > **Database configuration** is in `backend/src/main/resources/application.properties`:
+>
 > ```properties
 > spring.datasource.url=jdbc:mariadb://localhost:3308/customer_db
 > spring.datasource.username=root
 > spring.datasource.password=your_password
 > spring.jpa.hibernate.ddl-auto=validate
 > ```
+>
 > Change `spring.datasource.password` to match your MariaDB password.
 
 ### Frontend (React)
@@ -454,12 +459,12 @@ mvn test -Dtest=CustomerServiceTest
 
 #### Test Coverage
 
-| Test | Class | Description |
-|---|---|---|
-| `testCreateCustomer_Success` | `CustomerServiceTest` | Verifies a valid customer is saved and the correct DTO is returned |
-| `testCreateCustomer_DuplicateNic_ThrowsException` | `CustomerServiceTest` | Verifies `DuplicateNicException` is thrown when NIC already exists |
-| `testGetCustomer_NotFound_ThrowsException` | `CustomerServiceTest` | Verifies `RuntimeException` is thrown when customer ID does not exist |
-| `contextLoads` | `CustomerSystemApplicationTests` | Verifies the Spring context loads without errors |
+| Test                                              | Class                            | Description                                                           |
+| ------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------- |
+| `testCreateCustomer_Success`                      | `CustomerServiceTest`            | Verifies a valid customer is saved and the correct DTO is returned    |
+| `testCreateCustomer_DuplicateNic_ThrowsException` | `CustomerServiceTest`            | Verifies `DuplicateNicException` is thrown when NIC already exists    |
+| `testGetCustomer_NotFound_ThrowsException`        | `CustomerServiceTest`            | Verifies `RuntimeException` is thrown when customer ID does not exist |
+| `contextLoads`                                    | `CustomerSystemApplicationTests` | Verifies the Spring context loads without errors                      |
 
 #### Adding More Tests
 
@@ -543,19 +548,19 @@ curl http://localhost:8080/api/master/all
 
 ### Frontend Manual Testing Checklist
 
-| Action | Expected Result |
-|---|---|
-| Load Customer List page | Table shows 10 customers; total count badge visible |
-| Type in search box | List updates after 500ms pause |
-| Click page numbers | List changes page without full page reload |
-| Click **+ New Customer** | Create form opens in modal |
-| Submit form with empty Name | Validation error shown inline |
-| Submit form with duplicate NIC | Error toast: "NIC number already exists" |
-| Click eye icon on a row | Detail modal shows full customer info |
-| Click pencil icon on a row | Edit form pre-populated with customer data |
-| Click trash icon → confirm | Customer deleted; list refreshes |
-| Navigate to Bulk Import | Upload zone visible; Download Template button works |
-| Upload valid Excel file | Progress shown; success summary with counts |
+| Action                         | Expected Result                                     |
+| ------------------------------ | --------------------------------------------------- |
+| Load Customer List page        | Table shows 10 customers; total count badge visible |
+| Type in search box             | List updates after 500ms pause                      |
+| Click page numbers             | List changes page without full page reload          |
+| Click **+ New Customer**       | Create form opens in modal                          |
+| Submit form with empty Name    | Validation error shown inline                       |
+| Submit form with duplicate NIC | Error toast: "NIC number already exists"            |
+| Click eye icon on a row        | Detail modal shows full customer info               |
+| Click pencil icon on a row     | Edit form pre-populated with customer data          |
+| Click trash icon → confirm     | Customer deleted; list refreshes                    |
+| Navigate to Bulk Import        | Upload zone visible; Download Template button works |
+| Upload valid Excel file        | Progress shown; success summary with counts         |
 
 ### 🧪 Test Data for Bulk Import
 
@@ -568,6 +573,7 @@ For convenience, a test dataset is provided in the repository. You can find the 
 ### The Problem
 
 A naive approach (reading all rows into a `List<Customer>` before saving) would:
+
 - Load the entire Excel into heap memory → OutOfMemoryError at ~100k rows
 - Execute one INSERT per row → catastrophically slow at 1M rows
 - Time out the HTTP connection (default 30s) before completing
@@ -605,18 +611,18 @@ spring.jpa.properties.hibernate.order_inserts=true
 
 ```typescript
 bulkImport: (file: File) =>
-  api.post('/customers/bulk-import', formData, {
-    timeout: 600000,   // 10 minutes
-  })
+  api.post("/customers/bulk-import", formData, {
+    timeout: 600000, // 10 minutes
+  });
 ```
 
 ### Estimated Performance
 
-| Records | Estimated Time | Memory Usage |
-|---|---|---|
-| 10,000 | ~5–10 seconds | ~15 MB heap |
-| 100,000 | ~45–90 seconds | ~15 MB heap |
-| 1,000,000 | ~8–15 minutes | ~15 MB heap |
+| Records   | Estimated Time | Memory Usage |
+| --------- | -------------- | ------------ |
+| 10,000    | ~5–10 seconds  | ~15 MB heap  |
+| 100,000   | ~45–90 seconds | ~15 MB heap  |
+| 1,000,000 | ~8–15 minutes  | ~15 MB heap  |
 
 > Memory stays constant regardless of file size due to streaming. Time scales linearly with record count.
 
