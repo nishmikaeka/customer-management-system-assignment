@@ -239,12 +239,47 @@ ON DUPLICATE KEY UPDATE name=VALUES(name);
 
 ### Entity Relationship Diagram
 
-```
-Country ──< City
-   |
-   └──< Address >── Customer ──< MobileNumber
-                       |
-                       └──< customer_family >── Customer  (self-ref M:M)
+```mermaid
+erDiagram
+    COUNTRY ||--o{ CITY : "has"
+    COUNTRY ||--o{ ADDRESS : "belongs_to"
+    CITY ||--o{ ADDRESS : "located_in"
+    CUSTOMER ||--o{ ADDRESS : "has"
+    CUSTOMER ||--o{ MOBILE_NUMBER : "has"
+    CUSTOMER ||--o{ CUSTOMER_FAMILY : "is_related_to"
+    
+    COUNTRY {
+        bigint id PK
+        varchar name
+    }
+    CITY {
+        bigint id PK
+        varchar name
+        bigint country_id FK
+    }
+    CUSTOMER {
+        bigint id PK
+        varchar name
+        date date_of_birth
+        varchar nic_number
+    }
+    MOBILE_NUMBER {
+        bigint id PK
+        varchar number
+        bigint customer_id FK
+    }
+    ADDRESS {
+        bigint id PK
+        varchar address_line1
+        varchar address_line2
+        bigint city_id FK
+        bigint country_id FK
+        bigint customer_id FK
+    }
+    CUSTOMER_FAMILY {
+        bigint customer_id PK,FK
+        bigint family_member_id PK,FK
+    }
 ```
 
 ---
